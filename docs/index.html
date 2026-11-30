@@ -29,9 +29,9 @@
       direction: rtl;
     }
     header {
-      padding: 3rem 1.5rem;
+      padding: 3.5rem 1.5rem;
       text-align: center;
-      background: linear-gradient(180deg, rgba(99,102,241,0.15) 0%, rgba(15,23,42,0) 100%);
+      background: linear-gradient(180deg, rgba(99,102,241,0.18) 0%, rgba(15,23,42,0) 100%);
       border-bottom: 1px solid var(--border);
     }
     .container {
@@ -40,10 +40,17 @@
       padding: 2rem 1.5rem;
     }
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 800;
       color: #fff;
       margin-bottom: 1rem;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
     }
     .badge {
       display: inline-block;
@@ -53,14 +60,47 @@
       border-radius: 9999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 1rem;
       border: 1px solid rgba(99,102,241,0.3);
+    }
+    .badge.green {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.3);
     }
     p.lead {
       font-size: 1.15rem;
       color: var(--text-muted);
       max-width: 700px;
-      margin: 0 auto 2rem;
+      margin: 0 auto 1.5rem;
+    }
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-secondary:hover {
+      background: #475569;
     }
     .card {
       background: var(--card-bg);
@@ -146,20 +186,37 @@
     .tag.green { background: rgba(16, 185, 129, 0.2); color: #34d399; }
     footer {
       text-align: center;
-      padding: 2rem;
+      padding: 2.5rem 1rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="badge">پشتیبانی کامل از متن دوزبانه و فونت وزیرمتن</div>
+    <div class="badges">
+      <span class="badge green">سازگار با DeepAI Code v0.3.54+</span>
+      <span class="badge">فونت رسمی وزیرمتن</span>
+      <span class="badge">نصب خودکار با یک کلیک</span>
+    </div>
     <h1>افزودن قابلیت راست‌چین (RTL) به برنامه DeepAI Code</h1>
     <p class="lead">
       حل مشکل به‌هم‌ریختگی متن‌های ترکیبی فارسی و انگلیسی، جداسازی هوشمند کدها، و نمایش روان پیام‌ها در اپلیکیشن دسکتاپ DeepAI Code.
     </p>
+    <div class="cta-buttons">
+      <a href="https://github.com/MasihBXL/deepai-code-rtl" class="btn" target="_blank" rel="noopener">
+        <span>مشاهده مخزن در گیت‌هاب</span>
+        <span>⭐</span>
+      </a>
+    </div>
   </header>
 
   <main class="container">
@@ -171,6 +228,7 @@
         <li><strong>حفظ ساختار بلوک‌های کد:</strong> تمامی کدهای چندخطی، پنجره‌های Diff، خروجی‌های ترمینال و جداول با جهت LTR باقی می‌مانند.</li>
         <li><strong>فونت استاندارد وزیرمتن (Vazirmatn):</strong> اعمال فونت زیبای فارسی با فاصله خطوط (line-height) بهینه‌شده برای مطالعه راحت.</li>
         <li><strong>تشخیص خودکار متن ورودی:</strong> هماهنگی کامل هنگام تایپ در کادر پرامپت (تغییر جهت خودکار هنگام تایپ فارسی یا انگلیسی).</li>
+        <li><strong>تشخیص خودکار مسیر نصب:</strong> پشتیبانی کامل از هر دو حالت نصب در <code>Program Files</code> و <code>AppData</code> همراه با درخواست خودکار دسترسی ادمین.</li>
       </ul>
     </section>
 
@@ -194,22 +252,28 @@
 
     <section class="card">
       <h2>نحوه نصب و استفاده</h2>
-      <p>۱. ریپازیتوری را کلون کرده یا با دستور زیر پچ را اعمال کنید:</p>
-      <pre><code># اجرای مستقیم پچ
-node src/patcher.js patch
+      <p>۱. کلون کردن مخزن گیت‌هاب:</p>
+      <pre><code>git clone https://github.com/MasihBXL/deepai-code-rtl.git
+cd deepai-code-rtl</code></pre>
 
-# یا با اجرای فایل scripts/apply-patch.bat</code></pre>
+      <p>۲. اعمال پچ:</p>
+      <pre><code># با دستور مستقیم در ترمینال:
+npm run patch
 
-      <p>۲. کلید میانبر فعال/غیرفعال‌سازی:</p>
-      <p>در هر زمان داخل محیط برنامه می‌توانید با فشردن کلیدهای <code>Ctrl + Shift + R</code> یا کلیک بر روی ویجت گوشه صفحه، جهت متن را تغییر دهید.</p>
+# یا دابل‌کلیک روی فایل:
+scripts/apply-patch.bat</code></pre>
 
-      <p style="margin-top: 1rem;">۳. بازگردانی به نسخه اصلی بدون پچ:</p>
-      <pre><code>node src/patcher.js restore</code></pre>
+      <p>۳. کلید میانبر فعال/غیرفعال‌سازی:</p>
+      <p>در هر زمان داخل محیط برنامه می‌توانید با فشردن کلیدهای <code>Ctrl + Shift + R</code> یا کلیک بر روی ویجت شناور، جهت متن را تغییر دهید.</p>
+
+      <p style="margin-top: 1rem;">۴. بازگردانی به نسخه اولیه:</p>
+      <pre><code>npm run restore
+# یا اجرای scripts/restore-backup.bat</code></pre>
     </section>
   </main>
 
   <footer>
-    <p>توسعه‌داده‌شده برای کاربران فارسی‌زبان DeepAI Code | MasihBXL</p>
+    <p>توسعه‌داده‌شده با افتخار برای کاربران فارسی‌زبان DeepAI Code | <a href="https://github.com/MasihBXL/deepai-code-rtl" target="_blank" rel="noopener">MasihBXL</a></p>
   </footer>
 </body>
 </html>

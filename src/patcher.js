@@ -38,18 +38,50 @@ function log(msg, color = COLORS.reset) {
   console.log(`${color}${msg}${COLORS.reset}`);
 }
 
-function getDefaultDeepAIPath() {
+function getCandidateDeepAIPaths() {
+  const paths = [];
+
+  // 1. Try to find from running process
+  try {
+    const runningPath = execSync('powershell -NoProfile -Command "(Get-Process -Name \'DeepAI Code\' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Path -First 1)"', { encoding: 'utf8' }).trim();
+    if (runningPath) {
+      paths.push(path.dirname(runningPath));
+    }
+  } catch {}
+
+  // 2. Program Files
+  if (process.env.ProgramFiles) {
+    paths.push(path.join(process.env.ProgramFiles, 'DeepAI Code'));
+  }
+  paths.push('C:\\Program Files\\DeepAI Code');
+
+  // 3. Program Files (x86)
+  if (process.env['ProgramFiles(x86)']) {
+    paths.push(path.join(process.env['ProgramFiles(x86)'], 'DeepAI Code'));
+  }
+
+  // 4. LocalAppData per-user installation
   const localAppData = process.env.LOCALAPPDATA || path.join(process.env.USERPROFILE || '', 'AppData', 'Local');
-  return path.join(localAppData, 'Programs', 'deepai-code-desktop');
+  paths.push(path.join(localAppData, 'Programs', 'deepai-code-desktop'));
+
+  return [...new Set(paths)];
 }
 
 function findInstallation(customPath) {
   if (customPath && fs.existsSync(customPath)) {
     return customPath;
   }
-  const defaultPath = getDefaultDeepAIPath();
-  if (fs.existsSync(defaultPath)) {
-    return defaultPath;
+  const candidates = getCandidateDeepAIPaths();
+  for (const p of candidates) {
+    if (fs.existsSync(p) && fs.existsSync(path.join(p, 'resources', 'app.asar'))) {
+      return p;
+    }
+  }
+  // Fallback to any that exists
+  for (const p of candidates) {
+    if (fs.existsSync(p)) {
+      return p;
+    }
   }
   return null;
 }
@@ -126,6 +158,29 @@ async function applyPatch(options = {}) {
   const resourcesDir = path.join(installDir, 'resources');
   const appAsarPath = path.join(resourcesDir, 'app.asar');
   const backupPath = path.join(resourcesDir, 'app.asar.bak');
+
+  // Check write permission for Program Files
+  try {
+    const testFile = path.join(resourcesDir, `.test_perm_${Date.now()}`);
+    fs.writeFileSync(testFile, 'test');
+    fs.unlinkSync(testFile);
+  } catch (err) {
+    if ((err.code === 'EPERM' || err.code === 'EACCES') && process.platform === 'win32' && !process.env.DEEPAI_RTL_ELEVATED) {
+      log('\n[!] Administrator privileges required for ' + installDir, COLORS.yellow + COLORS.bold);
+      log('Requesting Administrator elevation (UAC)...\n', COLORS.cyan);
+      const scriptPath = process.argv[1];
+      const args = process.argv.slice(2).join(' ');
+      const psCmd = `Start-Process node -ArgumentList '\\"${scriptPath}\\" ${args}' -Verb RunAs -Wait`;
+      try {
+        execSync(`powershell -NoProfile -Command "${psCmd}"`, { stdio: 'inherit', env: { ...process.env, DEEPAI_RTL_ELEVATED: '1' } });
+        return;
+      } catch (elevErr) {
+        log('Elevation was cancelled or failed.', COLORS.red);
+        process.exit(1);
+      }
+    }
+    throw err;
+  }
 
   if (!fs.existsSync(appAsarPath)) {
     log(`Error: app.asar not found at ${appAsarPath}`, COLORS.red);
@@ -217,6 +272,27 @@ function restoreBackup(options = {}) {
   const resourcesDir = path.join(installDir, 'resources');
   const appAsarPath = path.join(resourcesDir, 'app.asar');
   const backupPath = path.join(resourcesDir, 'app.asar.bak');
+
+  // Check write permission for Program Files
+  try {
+    const testFile = path.join(resourcesDir, `.test_perm_${Date.now()}`);
+    fs.writeFileSync(testFile, 'test');
+    fs.unlinkSync(testFile);
+  } catch (err) {
+    if ((err.code === 'EPERM' || err.code === 'EACCES') && process.platform === 'win32' && !process.env.DEEPAI_RTL_ELEVATED) {
+      const scriptPath = process.argv[1];
+      const args = process.argv.slice(2).join(' ');
+      const psCmd = `Start-Process node -ArgumentList '\\"${scriptPath}\\" ${args}' -Verb RunAs -Wait`;
+      try {
+        execSync(`powershell -NoProfile -Command "${psCmd}"`, { stdio: 'inherit', env: { ...process.env, DEEPAI_RTL_ELEVATED: '1' } });
+        return;
+      } catch (elevErr) {
+        log('Elevation was cancelled or failed.', COLORS.red);
+        process.exit(1);
+      }
+    }
+    throw err;
+  }
 
   if (!fs.existsSync(backupPath)) {
     log('Error: Backup file app.asar.bak does not exist.', COLORS.red);
