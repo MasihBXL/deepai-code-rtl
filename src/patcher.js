@@ -68,18 +68,12 @@ function getCandidateDeepAIPaths() {
 }
 
 function findInstallation(customPath) {
-  if (customPath && fs.existsSync(customPath)) {
+  if (customPath && fs.existsSync(path.join(customPath, 'resources', 'app.asar'))) {
     return customPath;
   }
   const candidates = getCandidateDeepAIPaths();
   for (const p of candidates) {
     if (fs.existsSync(p) && fs.existsSync(path.join(p, 'resources', 'app.asar'))) {
-      return p;
-    }
-  }
-  // Fallback to any that exists
-  for (const p of candidates) {
-    if (fs.existsSync(p)) {
       return p;
     }
   }
@@ -104,10 +98,16 @@ function closeApp() {
 
 function generateInjectionPayload() {
   const cssPath = path.join(__dirname, 'deepai-rtl.css');
+  const themesCssPath = path.join(__dirname, 'deepai-themes.css');
   const jsPath = path.join(__dirname, 'deepai-rtl-engine.js');
+  const themeJsPath = path.join(__dirname, 'deepai-theme-engine.js');
 
-  const cssContent = fs.readFileSync(cssPath, 'utf8').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+  const escapeCss = (str) => str.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+
+  const cssContent = escapeCss(fs.readFileSync(cssPath, 'utf8'));
+  const themesCssContent = fs.existsSync(themesCssPath) ? escapeCss(fs.readFileSync(themesCssPath, 'utf8')) : '';
   const jsContent = fs.readFileSync(jsPath, 'utf8');
+  const themeJsContent = fs.existsSync(themeJsPath) ? fs.readFileSync(themeJsPath, 'utf8') : '';
 
   return `
 /* === DEEPAI-CODE RTL & PERSIAN ENHANCER INJECTION START === */
@@ -118,10 +118,11 @@ function generateInjectionPayload() {
 
       const style = document.createElement('style');
       style.id = 'deepai-rtl-injected-styles';
-      style.textContent = \`${cssContent}\`;
+      style.textContent = \`${cssContent}\n${themesCssContent}\`;
       (document.head || document.documentElement).appendChild(style);
 
       ${jsContent}
+      ${themeJsContent}
     }
 
     if (document.readyState === 'loading') {
@@ -142,9 +143,9 @@ async function applyPatch(options = {}) {
 
   const installDir = findInstallation(options.path);
   if (!installDir) {
-    log('Error: Could not locate DeepAI Code installation directory.', COLORS.red);
-    log(`Looked in: ${getDefaultDeepAIPath()}`, COLORS.yellow);
-    log('Please specify custom path with --path <path>', COLORS.yellow);
+    log('Error: Could not locate DeepAI Code installation directory (with resources/app.asar).', COLORS.red);
+    log(`Looked in:\n  - ${getCandidateDeepAIPaths().join('\n  - ')}`, COLORS.yellow);
+    log('Please install DeepAI Code or specify custom path with --path <path>', COLORS.yellow);
     process.exit(1);
   }
 
