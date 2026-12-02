@@ -39,6 +39,7 @@ nav *,
 [data-slot="sidebar-menu"] *,
 [class*="WorkspaceTabs"] * {
   text-align: left !important;
+  unicode-bidi: plaintext !important;
 }
 
 /* ==========================================================================
