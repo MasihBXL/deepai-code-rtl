@@ -227,25 +227,80 @@ html[data-deepai-theme]:not([data-deepai-theme="default"]) [class*="WorkspaceTab
   border-bottom: 1px solid var(--deepai-theme-border) !important;
 }
 
-/* Sharp OpenCode-style User Message & Tool Call Containers */
+/* Sharp OpenCode/TUI-style User Message Bubble (tight fit-content, never full-width) */
 html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-message-role="user"] > div {
+  background: transparent !important;
+  border: none !important;
+}
+
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-tui-user-bubble,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-message-role="user"] > div > div:has(.chat-markdown, p) {
+  width: fit-content !important;
+  max-width: 85% !important;
   background-color: var(--deepai-theme-surface) !important;
   border: 1px solid var(--deepai-theme-border) !important;
   border-right: 2px solid var(--deepai-theme-accent) !important;
+  padding: 8px 14px !important;
+}
+
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-tui-user-bubble::before {
+  content: "USER >_";
+  display: block;
+  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  color: var(--deepai-theme-muted) !important;
+  margin-bottom: 4px !important;
+  direction: ltr !important;
+  text-align: left !important;
+  opacity: 0.8;
+}
+
+/* TUI-style Code Block Header */
+html[data-deepai-theme]:not([data-deepai-theme="default"]) pre {
+  position: relative !important;
+  padding-top: 26px !important;
+}
+
+html[data-deepai-theme]:not([data-deepai-theme="default"]) pre::before {
+  content: "STDOUT // CODE";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 3px 10px;
+  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  color: var(--deepai-theme-muted) !important;
+  border-bottom: 1px dashed var(--deepai-theme-border) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  direction: ltr !important;
+  text-align: left !important;
+  pointer-events: none;
 }
 
 html[data-deepai-theme]:not([data-deepai-theme="default"]) [class*="ToolCall"],
 html[data-deepai-theme]:not([data-deepai-theme="default"]) [class*="tool-call"],
 html[data-deepai-theme]:not([data-deepai-theme="default"]) details {
   border: 1px solid var(--deepai-theme-border) !important;
+  border-left: 2px solid var(--deepai-theme-muted) !important;
   background-color: var(--deepai-theme-surface) !important;
+  font-family: 'Cascadia Mono', 'Consolas', 'Vazirmatn', monospace !important;
 }
 
-/* Sharp Sidebar Active & Hover States */
+/* Sharp Sidebar TUI Tree & Active Indicator */
 html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-sidebar="menu-button"]:hover,
 html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-sidebar="menu-button"][data-active="true"] {
   background-color: var(--deepai-theme-surface-alt) !important;
   border-left: 2px solid var(--deepai-theme-accent) !important;
+}
+
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-sidebar="menu-button"][data-active="true"]::before {
+  content: "▸ ";
+  font-family: 'Cascadia Mono', monospace;
+  color: var(--deepai-theme-accent);
+  margin-right: 4px;
 }
 
 /* Sharp 6px flat scrollbar */
