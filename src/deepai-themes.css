@@ -55,6 +55,8 @@ html[data-deepai-font="ibm-terminal"] .chat-markdown:not(.deepai-persian) {
   z-index: 999990;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 html[data-deepai-crt="subtle"] #deepai-crt-overlay,
@@ -127,8 +129,9 @@ html[data-deepai-crt="subtle"] #deepai-crt-overlay::after {
   height: 100vh;
   z-index: 999991;
   pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: screen;
+  opacity: 0.16;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 html[data-deepai-crt="authentic"] #deepai-crt-canvas {
@@ -212,10 +215,27 @@ html[data-deepai-theme]:not([data-deepai-theme="default"]) header {
    OPENCODE-STYLE RAZOR-SHARP UI ARCHITECTURE
    ========================================================================== */
 
-html[data-deepai-theme]:not([data-deepai-theme="default"]) #root *,
-html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-radix-popper-content-wrapper] * {
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root div,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root section,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root article,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root aside,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root header,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root nav,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root button,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root input,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root textarea,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root pre,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root code,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root details,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) #root a,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-radix-popper-content-wrapper] div {
   border-radius: 0px !important;
   box-shadow: none !important;
+}
+
+/* Isolate message layout & style recalculations for smooth 60fps scrolling */
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-message-role] {
+  contain: layout style;
 }
 
 /* Preserve circular status dots & avatars only where needed */

@@ -67,26 +67,43 @@
       const canvas = document.createElement('canvas');
       canvas.id = 'deepai-crt-canvas';
       document.body.appendChild(canvas);
-      startCrtShaderLoop(canvas);
     }
+    syncCrtShaderLoop();
   }
 
-  // Lightweight 1990s CRT Phosphor Sweep + Micro Grain Shader
-  function startCrtShaderLoop(canvas) {
+  // Lightweight 1990s CRT Phosphor Sweep + Micro Grain Shader (stops completely when CRT is off)
+  let crtRafId = null;
+  let crtSweepY = 0;
+  let crtLastTick = 0;
+
+  function syncCrtShaderLoop() {
+    const canvas = document.getElementById('deepai-crt-canvas');
+    if (!canvas) return;
+
+    if (currentCrt === 'off') {
+      if (crtRafId !== null) {
+        cancelAnimationFrame(crtRafId);
+        crtRafId = null;
+      }
+      return;
+    }
+
+    if (crtRafId !== null) return; // Already running
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let sweepY = 0;
-    let lastTick = 0;
-
-    canvas.width = 320;
-    canvas.height = 180;
+    canvas.width = 256;
+    canvas.height = 144;
 
     function frame(ts) {
-      requestAnimationFrame(frame);
-      if (currentCrt === 'off' || document.visibilityState !== 'visible') return;
-      if (ts - lastTick < 50) return;
-      lastTick = ts;
+      if (currentCrt === 'off') {
+        crtRafId = null;
+        return;
+      }
+      crtRafId = requestAnimationFrame(frame);
+      if (document.visibilityState !== 'visible') return;
+      if (ts - crtLastTick < 66) return; // ~15fps ultra-lightweight sweep
+      crtLastTick = ts;
 
       const w = canvas.width;
       const h = canvas.height;
@@ -98,23 +115,23 @@
       else if (currentTheme === 'ibm-blue-dos') beamColor = '85, 255, 255';
       else if (currentTheme === 'cyberpunk') beamColor = '0, 240, 255';
 
-      sweepY = (sweepY + 2.2) % (h + 40);
-      const grad = ctx.createLinearGradient(0, sweepY - 36, 0, sweepY);
+      crtSweepY = (crtSweepY + 1.8) % (h + 36);
+      const grad = ctx.createLinearGradient(0, crtSweepY - 30, 0, crtSweepY);
       grad.addColorStop(0, `rgba(${beamColor}, 0)`);
-      grad.addColorStop(0.75, `rgba(${beamColor}, 0.06)`);
-      grad.addColorStop(1, `rgba(${beamColor}, 0.14)`);
+      grad.addColorStop(0.75, `rgba(${beamColor}, 0.05)`);
+      grad.addColorStop(1, `rgba(${beamColor}, 0.11)`);
       ctx.fillStyle = grad;
-      ctx.fillRect(0, sweepY - 36, w, 36);
+      ctx.fillRect(0, crtSweepY - 30, w, 30);
 
       if (currentCrt === 'authentic') {
-        ctx.fillStyle = `rgba(${beamColor}, 0.12)`;
-        for (let i = 0; i < 14; i++) {
+        ctx.fillStyle = `rgba(${beamColor}, 0.10)`;
+        for (let i = 0; i < 10; i++) {
           ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1);
         }
       }
     }
 
-    requestAnimationFrame(frame);
+    crtRafId = requestAnimationFrame(frame);
   }
 
   let triggerBtn = null;
@@ -221,6 +238,7 @@
     }
 
     applyAttributes();
+    syncCrtShaderLoop();
     renderPanel();
   }
 
@@ -262,7 +280,7 @@
     ensureCrtElements();
     createThemeUI();
     enhanceTerminalLayout();
-    setInterval(enhanceTerminalLayout, 1200);
+    setInterval(enhanceTerminalLayout, 3000);
   }
 
   if (document.readyState === 'loading') {

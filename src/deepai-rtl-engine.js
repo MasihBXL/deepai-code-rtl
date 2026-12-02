@@ -135,31 +135,31 @@
       }
     }
 
-    const text = el.innerText || el.textContent || '';
+    const text = el.textContent || '';
     if (!text || text.trim().length === 0) return;
 
     if (isEnabled && isRTLText(text)) {
-      el.setAttribute('dir', 'rtl');
-      el.classList.add('deepai-persian');
+      if (el.getAttribute('dir') !== 'rtl') el.setAttribute('dir', 'rtl');
+      if (!el.classList.contains('deepai-persian')) el.classList.add('deepai-persian');
 
       // If it's a list item, make sure parent ul/ol is also RTL
       if (tag === 'li' && el.parentElement) {
-        el.parentElement.setAttribute('dir', 'rtl');
-        el.parentElement.classList.add('deepai-persian');
+        if (el.parentElement.getAttribute('dir') !== 'rtl') el.parentElement.setAttribute('dir', 'rtl');
+        if (!el.parentElement.classList.contains('deepai-persian')) el.parentElement.classList.add('deepai-persian');
       }
 
       // If it's .chat-markdown itself
-      if (el.classList.contains('chat-markdown')) {
+      if (el.classList.contains('chat-markdown') && el.getAttribute('dir') !== 'rtl') {
         el.setAttribute('dir', 'rtl');
       }
 
       isolateLatinPunctuation(el);
     } else {
-      el.removeAttribute('dir');
-      el.classList.remove('deepai-persian');
+      if (el.hasAttribute('dir')) el.removeAttribute('dir');
+      if (el.classList.contains('deepai-persian')) el.classList.remove('deepai-persian');
       delete el.__latin_isolated__;
 
-      if (tag === 'li' && el.parentElement && !isRTLText(el.parentElement.innerText || '')) {
+      if (tag === 'li' && el.parentElement && !isRTLText(el.parentElement.textContent || '')) {
         el.parentElement.removeAttribute('dir');
         el.parentElement.classList.remove('deepai-persian');
       }
@@ -202,14 +202,35 @@
     }
   }
 
-  // MutationObserver for real-time streaming AI responses
+  // MutationObserver for real-time streaming AI responses (only scans mutated subtrees, never full body on scroll)
+  let pendingRoots = new Set();
   let scheduled = false;
-  const observer = new MutationObserver(() => {
-    if (!scheduled) {
+  const observer = new MutationObserver((mutations) => {
+    for (let i = 0; i < mutations.length; i++) {
+      const m = mutations[i];
+      if (m.type === 'childList') {
+        for (let j = 0; j < m.addedNodes.length; j++) {
+          const n = m.addedNodes[j];
+          if (n && n.nodeType === Node.ELEMENT_NODE && n.id !== 'deepai-crt-overlay' && n.id !== 'deepai-crt-canvas') {
+            pendingRoots.add(n);
+          }
+        }
+      } else if (m.type === 'characterData' && m.target && m.target.parentElement) {
+        pendingRoots.add(m.target.parentElement);
+      }
+    }
+
+    if (pendingRoots.size > 0 && !scheduled) {
       scheduled = true;
       requestAnimationFrame(() => {
         scheduled = false;
-        scanNode(document.body);
+        const roots = Array.from(pendingRoots);
+        pendingRoots.clear();
+        for (let i = 0; i < roots.length; i++) {
+          if (roots[i].isConnected) {
+            scanNode(roots[i]);
+          }
+        }
       });
     }
   });
