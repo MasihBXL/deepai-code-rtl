@@ -255,19 +255,6 @@
         }
       }
     }
-
-    // Tag the inner user message bubble (not the full-width flex wrapper)
-    const userMsgs = document.querySelectorAll('[data-message-role="user"]');
-    for (let i = 0; i < userMsgs.length; i++) {
-      const msg = userMsgs[i];
-      const md = msg.querySelector('.chat-markdown');
-      if (md) {
-        const bubble = md.parentElement && md.parentElement.parentElement === msg ? md : (md.parentElement || md);
-        if (bubble && !bubble.classList.contains('deepai-tui-user-bubble')) {
-          bubble.classList.add('deepai-tui-user-bubble');
-        }
-      }
-    }
   }
 
   function boot() {

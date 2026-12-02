@@ -160,6 +160,12 @@ html[data-deepai-theme]:not([data-deepai-theme="default"]) {
   --border: var(--deepai-theme-border) !important;
   --input: var(--deepai-theme-border) !important;
   --ring: var(--deepai-theme-accent) !important;
+  --sidebar: var(--deepai-theme-sidebar) !important;
+  --sidebar-foreground: var(--deepai-theme-fg) !important;
+  --sidebar-primary: var(--deepai-theme-accent) !important;
+  --sidebar-accent: var(--deepai-theme-surface-alt) !important;
+  --sidebar-accent-foreground: var(--deepai-theme-fg) !important;
+  --sidebar-border: var(--deepai-theme-border) !important;
 }
 
 html[data-deepai-theme]:not([data-deepai-theme="default"]) body,
@@ -182,9 +188,19 @@ html[data-deepai-theme]:not([data-deepai-theme="default"]) main {
 html[data-deepai-theme]:not([data-deepai-theme="default"]) aside,
 html[data-deepai-theme]:not([data-deepai-theme="default"]) nav,
 html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-sidebar="sidebar"],
-html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-slot="sidebar"] {
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-slot="sidebar"],
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-slot="sidebar-container"],
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-slot="sidebar-inner"] {
   background-color: var(--deepai-theme-sidebar) !important;
+  color: var(--deepai-theme-fg) !important;
   border-color: var(--deepai-theme-border) !important;
+}
+
+html[data-deepai-theme]:not([data-deepai-theme="default"]) aside button,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) aside a,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-sidebar="sidebar"] button,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-sidebar="sidebar"] a {
+  color: var(--deepai-theme-fg) !important;
 }
 
 html[data-deepai-theme]:not([data-deepai-theme="default"]) header {
@@ -227,33 +243,18 @@ html[data-deepai-theme]:not([data-deepai-theme="default"]) [class*="WorkspaceTab
   border-bottom: 1px solid var(--deepai-theme-border) !important;
 }
 
-/* Sharp OpenCode/TUI-style User Message Bubble (tight fit-content, never full-width) */
+/* Sharp User Message Bubble (exact fit around text, single border only) */
 html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-message-role="user"] > div {
   background: transparent !important;
   border: none !important;
 }
 
-html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-tui-user-bubble,
-html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-message-role="user"] > div > div:has(.chat-markdown, p) {
-  width: fit-content !important;
-  max-width: 85% !important;
+html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-message-role="user"] > div > div {
   background-color: var(--deepai-theme-surface) !important;
   border: 1px solid var(--deepai-theme-border) !important;
   border-right: 2px solid var(--deepai-theme-accent) !important;
-  padding: 8px 14px !important;
-}
-
-html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-tui-user-bubble::before {
-  content: "USER >_";
-  display: block;
-  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
-  font-size: 9.5px !important;
-  letter-spacing: 0.08em !important;
-  color: var(--deepai-theme-muted) !important;
-  margin-bottom: 4px !important;
-  direction: ltr !important;
-  text-align: left !important;
-  opacity: 0.8;
+  width: fit-content !important;
+  max-width: 85% !important;
 }
 
 /* TUI-style Code Block Header */
