@@ -9,23 +9,24 @@
     theme: 'deepai_theme_id',
     font: 'deepai_font_preset',
     crt: 'deepai_crt_mode',
-    uiText: 'deepai_ui_text_preset',
+    v2: 'deepai_theme_v2_default',
   };
 
   const THEMES = [
-    { id: 'ibm-1990', label: 'IBM 1990 (سبز CRT)', swatch: '#33ff66', defaultCrt: 'authentic', defaultFont: 'ibm-terminal', defaultText: 'ibm-1990' },
-    { id: 'ibm-amber', label: 'IBM 3179 (کهربایی)', swatch: '#ffb000', defaultCrt: 'authentic', defaultFont: 'ibm-terminal', defaultText: 'ibm-1990' },
-    { id: 'ibm-blue-dos', label: 'IBM DOS (آبی ۱۹۹۰)', swatch: '#0055ff', defaultCrt: 'subtle', defaultFont: 'ibm-terminal', defaultText: 'ibm-1990' },
-    { id: 'cyberpunk', label: 'نئون سایبرپانک', swatch: '#ff2a85', defaultCrt: 'off', defaultFont: 'vazirmatn', defaultText: 'default' },
-    { id: 'nord-slate', label: 'نوردیک آرام', swatch: '#88c0d0', defaultCrt: 'off', defaultFont: 'vazirmatn', defaultText: 'persian-pro' },
-    { id: 'default', label: 'پیش‌فرض DeepAI', swatch: '#6366f1', defaultCrt: 'off', defaultFont: 'vazirmatn', defaultText: 'default' },
+    { id: 'monochrome', label: 'سیاه و سفید (B&W)', swatch: '#ffffff', defaultCrt: 'off', defaultFont: 'vazirmatn' },
+    { id: 'ibm-1990', label: 'IBM 1990 (سبز CRT)', swatch: '#33ff66', defaultCrt: 'authentic', defaultFont: 'ibm-terminal' },
+    { id: 'ibm-amber', label: 'IBM 3179 (کهربایی)', swatch: '#ffb000', defaultCrt: 'authentic', defaultFont: 'ibm-terminal' },
+    { id: 'ibm-blue-dos', label: 'IBM DOS (آبی ۱۹۹۰)', swatch: '#0055ff', defaultCrt: 'subtle', defaultFont: 'ibm-terminal' },
+    { id: 'cyberpunk', label: 'نئون سایبرپانک', swatch: '#ff2a85', defaultCrt: 'off', defaultFont: 'vazirmatn' },
+    { id: 'nord-slate', label: 'نوردیک آرام', swatch: '#88c0d0', defaultCrt: 'off', defaultFont: 'vazirmatn' },
+    { id: 'default', label: 'پیش‌فرض DeepAI', swatch: '#6366f1', defaultCrt: 'off', defaultFont: 'vazirmatn' },
   ];
 
   const FONTS = [
     { id: 'vazirmatn', label: 'وزیرمتن استاندارد' },
-    { id: 'ibm-terminal', label: 'فونت ترمینال ۱۹۹۰' },
+    { id: 'vazirmatn-large', label: 'درشت و خوانا' },
     { id: 'persian-compact', label: 'فشرده و کد محور' },
-    { id: 'persian-relaxed', label: 'درشت و خوانا' },
+    { id: 'ibm-terminal', label: 'کد ترمینال ۱۹۹۰' },
   ];
 
   const CRT_MODES = [
@@ -34,92 +35,27 @@
     { id: 'authentic', label: 'اصیل ۱۹۹۰' },
   ];
 
-  const UI_TEXT_PRESETS = [
-    {
-      id: 'default',
-      label: 'اصلی برنامه',
-      hero: null,
-      placeholder: null,
-    },
-    {
-      id: 'ibm-1990',
-      label: 'ترمینال DOS 1990',
-      hero: 'C:\\DEEPAI> READY FOR INPUT_',
-      placeholder: 'C:\\DEEPAI> دستور یا کد خود را وارد کنید...',
-    },
-    {
-      id: 'persian-pro',
-      label: 'فارسی صمیمی',
-      hero: 'امروز چه چیزی با هم بسازیم؟',
-      placeholder: 'ایده، سوال یا کد خودت رو اینجا بنویس...',
-    },
-    {
-      id: 'minimal-clean',
-      label: 'مینیمال سریع',
-      hero: 'آماده شروع...',
-      placeholder: 'پیام بنویسید...',
-    },
-  ];
+  // Switch default once to Monochrome B&W for clean readability
+  if (!localStorage.getItem(KEYS.v2)) {
+    localStorage.setItem(KEYS.theme, 'monochrome');
+    localStorage.setItem(KEYS.font, 'vazirmatn');
+    localStorage.setItem(KEYS.crt, 'off');
+    localStorage.setItem(KEYS.v2, '1');
+  }
 
-  // Default to IBM 1990 Terminal on first load if not yet set, or read saved
-  let currentTheme = localStorage.getItem(KEYS.theme) || 'ibm-1990';
-  let currentFont = localStorage.getItem(KEYS.font) || 'ibm-terminal';
-  let currentCrt = localStorage.getItem(KEYS.crt) || 'authentic';
-  let currentUiText = localStorage.getItem(KEYS.uiText) || 'ibm-1990';
+  let currentTheme = localStorage.getItem(KEYS.theme) || 'monochrome';
+  let currentFont = localStorage.getItem(KEYS.font) || 'vazirmatn';
+  let currentCrt = localStorage.getItem(KEYS.crt) || 'off';
 
   function applyAttributes() {
     const html = document.documentElement;
     html.setAttribute('data-deepai-theme', currentTheme);
     html.setAttribute('data-deepai-font', currentFont);
     html.setAttribute('data-deepai-crt', currentCrt);
-    html.setAttribute('data-deepai-uitext', currentUiText);
-    applyUiTextPreset();
-    updateBannerText();
-  }
-
-  function applyUiTextPreset() {
-    const preset = UI_TEXT_PRESETS.find((p) => p.id === currentUiText);
-    if (!preset) return;
-
-    // Update hero title if present
-    const headings = document.querySelectorAll('h1');
-    for (let i = 0; i < headings.length; i++) {
-      const h = headings[i];
-      if (!h.dataset.deepaiOrigText) {
-        const txt = (h.textContent || '').trim();
-        if (txt.includes('What should we') || txt.includes('Choose a project') || txt.includes('Add a project')) {
-          h.dataset.deepaiOrigText = txt;
-        }
-      }
-      if (h.dataset.deepaiOrigText) {
-        h.textContent = preset.hero || h.dataset.deepaiOrigText;
-      }
-    }
-
-    // Update main composer textarea placeholder
-    const textareas = document.querySelectorAll('textarea');
-    for (let i = 0; i < textareas.length; i++) {
-      const ta = textareas[i];
-      if (!ta.dataset.deepaiOrigPlaceholder && ta.getAttribute('placeholder')) {
-        ta.dataset.deepaiOrigPlaceholder = ta.getAttribute('placeholder');
-      }
-      if (ta.dataset.deepaiOrigPlaceholder) {
-        ta.setAttribute('placeholder', preset.placeholder || ta.dataset.deepaiOrigPlaceholder);
-      }
-    }
   }
 
   function ensureCrtElements() {
     if (!document.body) return;
-
-    if (!document.getElementById('deepai-ibm-terminal-banner')) {
-      const banner = document.createElement('div');
-      banner.id = 'deepai-ibm-terminal-banner';
-      banner.innerHTML =
-        '<span>IBM PERSONAL SYSTEM/2 // MODEL 80 TERMINAL [1990]</span>' +
-        '<span id="deepai-ibm-clock">P39 PHOSPHOR CRT :: READY</span>';
-      document.body.prepend(banner);
-    }
 
     if (!document.getElementById('deepai-crt-overlay')) {
       const overlay = document.createElement('div');
@@ -135,17 +71,7 @@
     }
   }
 
-  function updateBannerText() {
-    const clockEl = document.getElementById('deepai-ibm-clock');
-    if (!clockEl) return;
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    clockEl.textContent = `P39 CRT // ${hh}:${mm} // CTRL+SHIFT+T: THEMES`;
-  }
-
   // Lightweight 1990s CRT Phosphor Sweep + Micro Grain Shader
-  let crtAnimTimer = null;
   function startCrtShaderLoop(canvas) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -153,53 +79,44 @@
     let sweepY = 0;
     let lastTick = 0;
 
-    function resize() {
-      // Render at lower internal resolution for authentic soft phosphor bloom & ultra-low CPU
-      canvas.width = 320;
-      canvas.height = 180;
-    }
-    resize();
+    canvas.width = 320;
+    canvas.height = 180;
 
     function frame(ts) {
-      crtAnimTimer = requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
       if (currentCrt === 'off' || document.visibilityState !== 'visible') return;
-      if (ts - lastTick < 50) return; // ~20fps for authentic CRT sweep with minimal CPU
+      if (ts - lastTick < 50) return;
       lastTick = ts;
 
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Determine phosphor tint based on active theme
-      let beamColor = '51, 255, 102';
-      if (currentTheme === 'ibm-amber') beamColor = '255, 176, 0';
+      let beamColor = '255, 255, 255';
+      if (currentTheme === 'ibm-1990') beamColor = '51, 255, 102';
+      else if (currentTheme === 'ibm-amber') beamColor = '255, 176, 0';
       else if (currentTheme === 'ibm-blue-dos') beamColor = '85, 255, 255';
       else if (currentTheme === 'cyberpunk') beamColor = '0, 240, 255';
 
-      // Rolling CRT vertical refresh bar
       sweepY = (sweepY + 2.2) % (h + 40);
       const grad = ctx.createLinearGradient(0, sweepY - 36, 0, sweepY);
       grad.addColorStop(0, `rgba(${beamColor}, 0)`);
-      grad.addColorStop(0.75, `rgba(${beamColor}, 0.08)`);
-      grad.addColorStop(1, `rgba(${beamColor}, 0.18)`);
+      grad.addColorStop(0.75, `rgba(${beamColor}, 0.06)`);
+      grad.addColorStop(1, `rgba(${beamColor}, 0.14)`);
       ctx.fillStyle = grad;
       ctx.fillRect(0, sweepY - 36, w, 36);
 
-      // Subtle CRT phosphor static specks
       if (currentCrt === 'authentic') {
-        ctx.fillStyle = `rgba(${beamColor}, 0.14)`;
-        for (let i = 0; i < 18; i++) {
-          const x = Math.random() * w;
-          const y = Math.random() * h;
-          ctx.fillRect(x, y, 1.5, 1);
+        ctx.fillStyle = `rgba(${beamColor}, 0.12)`;
+        for (let i = 0; i < 14; i++) {
+          ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1);
         }
       }
     }
 
-    crtAnimTimer = requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
   }
 
-  // Build Theme & Text Studio UI
   let triggerBtn = null;
   let panelEl = null;
 
@@ -209,8 +126,8 @@
     triggerBtn = document.createElement('div');
     triggerBtn.id = 'deepai-theme-trigger';
     triggerBtn.title = 'تغییر تم، شیدر CRT و نوع متن (Ctrl+Shift+T)';
-    triggerBtn.innerHTML = '<span>🎨</span><span id="deepai-theme-trigger-label">تم و متن</span>';
-    triggerBtn.addEventListener('click', togglePanel);
+    triggerBtn.innerHTML = '<span>🎨</span><span id="deepai-theme-trigger-label">سیاه و سفید</span>';
+    triggerBtn.addEventListener('click', () => togglePanel());
     document.body.appendChild(triggerBtn);
 
     panelEl = document.createElement('div');
@@ -238,13 +155,6 @@
       </button>`
     ).join('');
 
-    const textButtons = UI_TEXT_PRESETS.map(
-      (p) => `
-      <button class="option-btn ${currentUiText === p.id ? 'active' : ''}" data-action="uitext" data-id="${p.id}">
-        <span>${p.label}</span>
-      </button>`
-    ).join('');
-
     const crtButtons = CRT_MODES.map(
       (c) => `
       <button class="option-btn ${currentCrt === c.id ? 'active' : ''}" data-action="crt" data-id="${c.id}">
@@ -264,11 +174,8 @@
       <div class="section-title">شیدر مانیتور CRT (دهه ۱۹۹۰)</div>
       <div class="crt-row">${crtButtons}</div>
 
-      <div class="section-title">نوع فونت و متن</div>
+      <div class="section-title">نوع فونت و اندازه متن</div>
       <div class="option-grid">${fontButtons}</div>
-
-      <div class="section-title">سبک متن رابط کاربری</div>
-      <div class="option-grid">${textButtons}</div>
 
       <div class="panel-footer">کلید میانبر: Ctrl + Shift + T</div>
     `;
@@ -286,7 +193,7 @@
     const activeTheme = THEMES.find((t) => t.id === currentTheme);
     const labelEl = document.getElementById('deepai-theme-trigger-label');
     if (labelEl && activeTheme) {
-      labelEl.textContent = activeTheme.id === 'ibm-1990' ? 'IBM 1990' : activeTheme.label.split(' ')[0];
+      labelEl.textContent = activeTheme.id === 'monochrome' ? 'سیاه و سفید' : activeTheme.label.split(' ')[0];
     }
   }
 
@@ -304,8 +211,6 @@
         localStorage.setItem(KEYS.crt, currentCrt);
         currentFont = themeObj.defaultFont;
         localStorage.setItem(KEYS.font, currentFont);
-        currentUiText = themeObj.defaultText;
-        localStorage.setItem(KEYS.uiText, currentUiText);
       }
     } else if (action === 'font') {
       currentFont = id;
@@ -313,9 +218,6 @@
     } else if (action === 'crt') {
       currentCrt = id;
       localStorage.setItem(KEYS.crt, id);
-    } else if (action === 'uitext') {
-      currentUiText = id;
-      localStorage.setItem(KEYS.uiText, id);
     }
 
     applyAttributes();
@@ -328,7 +230,6 @@
     panelEl.classList.toggle('open', shouldOpen);
   }
 
-  // Hotkey: Ctrl + Shift + T to open/close Theme Studio
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.shiftKey && (e.key === 'T' || e.key === 't')) {
       e.preventDefault();
@@ -338,21 +239,10 @@
     }
   });
 
-  // Re-apply UI text preset when React re-renders hero/composer
-  const uiObserver = new MutationObserver(() => {
-    applyUiTextPreset();
-  });
-
   function boot() {
     applyAttributes();
     ensureCrtElements();
     createThemeUI();
-    updateBannerText();
-    setInterval(updateBannerText, 30000);
-
-    if (document.body) {
-      uiObserver.observe(document.body, { childList: true, subtree: true });
-    }
   }
 
   if (document.readyState === 'loading') {

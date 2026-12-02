@@ -4,66 +4,44 @@
 
 :root {
   --deepai-theme-bg: initial;
+  --deepai-theme-sidebar: initial;
   --deepai-theme-surface: initial;
+  --deepai-theme-surface-alt: initial;
   --deepai-theme-fg: initial;
   --deepai-theme-muted: initial;
-  --deepai-theme-accent: #6366f1;
+  --deepai-theme-accent: #ffffff;
   --deepai-theme-border: initial;
-  --deepai-theme-glow: none;
-  --deepai-font-size: inherit;
   --deepai-line-height: 1.85;
-  --deepai-letter-spacing: normal;
 }
 
 /* ==========================================================================
-   TYPOGRAPHY / TEXT PRESETS (متن‌های مختلف)
+   TYPOGRAPHY / TEXT PRESETS (متن‌های مختلف - همیشه خوانا برای فارسی)
    ========================================================================== */
 
 html[data-deepai-font="vazirmatn"] {
   --deepai-rtl-font: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
-  --deepai-line-height: 1.85;
 }
 
-html[data-deepai-font="ibm-terminal"] {
-  --deepai-rtl-font: 'Vazirmatn', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
-  --deepai-mono-font: 'IBM Plex Mono', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
-  --deepai-line-height: 1.7;
-}
-
-html[data-deepai-font="ibm-terminal"] body,
-html[data-deepai-font="ibm-terminal"] p,
-html[data-deepai-font="ibm-terminal"] li,
-html[data-deepai-font="ibm-terminal"] textarea,
-html[data-deepai-font="ibm-terminal"] input,
-html[data-deepai-font="ibm-terminal"] button {
-  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', 'Vazirmatn', monospace !important;
-}
-
-html[data-deepai-font="ibm-terminal"] .deepai-persian {
-  font-family: 'Vazirmatn', 'Cascadia Mono', 'Consolas', monospace !important;
-  letter-spacing: 0 !important;
-}
-
-html[data-deepai-font="persian-compact"] {
-  --deepai-rtl-font: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-  --deepai-line-height: 1.6;
+html[data-deepai-font="vazirmatn-large"] .chat-markdown,
+html[data-deepai-font="vazirmatn-large"] .deepai-persian {
+  font-size: 16px !important;
+  line-height: 2.05 !important;
 }
 
 html[data-deepai-font="persian-compact"] .chat-markdown,
 html[data-deepai-font="persian-compact"] .deepai-persian {
   font-size: 13.5px !important;
-  line-height: 1.6 !important;
+  line-height: 1.65 !important;
 }
 
-html[data-deepai-font="persian-relaxed"] {
-  --deepai-rtl-font: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-  --deepai-line-height: 2.05;
+/* Terminal font preset: Monospace for English/Code, Vazirmatn ALWAYS preserved for Persian */
+html[data-deepai-font="ibm-terminal"] pre,
+html[data-deepai-font="ibm-terminal"] code {
+  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
 }
 
-html[data-deepai-font="persian-relaxed"] .chat-markdown,
-html[data-deepai-font="persian-relaxed"] .deepai-persian {
-  font-size: 16px !important;
-  line-height: 2.05 !important;
+html[data-deepai-font="ibm-terminal"] .chat-markdown:not(.deepai-persian) {
+  font-family: 'Vazirmatn', 'Cascadia Mono', 'Consolas', monospace !important;
 }
 
 /* ==========================================================================
@@ -92,13 +70,13 @@ html[data-deepai-crt="authentic"] #deepai-crt-overlay {
   background:
     linear-gradient(
       rgba(18, 16, 16, 0) 50%,
-      rgba(0, 0, 0, 0.34) 50%
+      rgba(0, 0, 0, 0.28) 50%
     ),
     linear-gradient(
       90deg,
-      rgba(255, 0, 0, 0.045),
-      rgba(0, 255, 0, 0.02),
-      rgba(0, 120, 255, 0.045)
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.015),
+      rgba(0, 120, 255, 0.03)
     );
   background-size: 100% 3px, 3px 100%;
   pointer-events: none;
@@ -108,39 +86,37 @@ html[data-deepai-crt="subtle"] #deepai-crt-overlay::before {
   background:
     linear-gradient(
       rgba(18, 16, 16, 0) 50%,
-      rgba(0, 0, 0, 0.16) 50%
+      rgba(0, 0, 0, 0.14) 50%
     ),
     linear-gradient(
       90deg,
-      rgba(255, 0, 0, 0.02),
-      rgba(0, 255, 0, 0.01),
-      rgba(0, 120, 255, 0.02)
+      rgba(255, 0, 0, 0.015),
+      rgba(0, 255, 0, 0.008),
+      rgba(0, 120, 255, 0.015)
     );
   background-size: 100% 3px, 3px 100%;
 }
 
-/* CRT Curved Bezel Vignette & Subtle Glass Reflection */
+/* CRT Curved Bezel Vignette */
 #deepai-crt-overlay::after {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 0, 0, 0) 62%,
-    rgba(0, 0, 0, 0.32) 88%,
-    rgba(0, 0, 0, 0.72) 100%
+    rgba(0, 0, 0, 0) 68%,
+    rgba(0, 0, 0, 0.25) 90%,
+    rgba(0, 0, 0, 0.58) 100%
   );
-  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65);
   pointer-events: none;
 }
 
 html[data-deepai-crt="subtle"] #deepai-crt-overlay::after {
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 0, 0, 0) 70%,
-    rgba(0, 0, 0, 0.22) 100%
+    rgba(0, 0, 0, 0) 75%,
+    rgba(0, 0, 0, 0.18) 100%
   );
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
 }
 
 #deepai-crt-canvas {
@@ -151,7 +127,7 @@ html[data-deepai-crt="subtle"] #deepai-crt-overlay::after {
   height: 100vh;
   z-index: 999991;
   pointer-events: none;
-  opacity: 0.28;
+  opacity: 0.22;
   mix-blend-mode: screen;
 }
 
@@ -161,18 +137,7 @@ html[data-deepai-crt="authentic"] #deepai-crt-canvas {
 
 html[data-deepai-crt="subtle"] #deepai-crt-canvas {
   display: block;
-  opacity: 0.12;
-}
-
-/* Subtle CRT phosphor flicker animation on authentic mode */
-@keyframes deepaiCrtFlicker {
-  0%   { opacity: 0.985; }
-  50%  { opacity: 1; }
-  100% { opacity: 0.99; }
-}
-
-html[data-deepai-crt="authentic"] #root {
-  animation: deepaiCrtFlicker 0.14s infinite;
+  opacity: 0.1;
 }
 
 /* ==========================================================================
@@ -216,7 +181,6 @@ html[data-deepai-theme]:not([data-deepai-theme="default"]) header {
   border-color: var(--deepai-theme-border) !important;
 }
 
-/* Custom Scrollbar for themed modes */
 html[data-deepai-theme]:not([data-deepai-theme="default"]) ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -231,7 +195,67 @@ html[data-deepai-theme]:not([data-deepai-theme="default"]) ::-webkit-scrollbar-t
 }
 
 /* ==========================================================================
-   THEME 1: IBM 1990 TERMINAL (P39 Phosphor Green + IBM CGA/EGA Accents)
+   THEME 1 (DEFAULT): MONOCHROME BLACK & WHITE (سیاه و سفید خالص و خوانا)
+   ========================================================================== */
+
+html[data-deepai-theme="monochrome"] {
+  --deepai-theme-bg: #050505;
+  --deepai-theme-sidebar: #0a0a0a;
+  --deepai-theme-surface: #111111;
+  --deepai-theme-surface-alt: #1c1c1c;
+  --deepai-theme-fg: #fafafa;
+  --deepai-theme-muted: #a1a1aa;
+  --deepai-theme-accent: #ffffff;
+  --deepai-theme-border: #27272a;
+}
+
+html[data-deepai-theme="monochrome"] body,
+html[data-deepai-theme="monochrome"] #root,
+html[data-deepai-theme="monochrome"] main {
+  background-color: #050505 !important;
+  color: #fafafa !important;
+}
+
+html[data-deepai-theme="monochrome"] .chat-markdown h1,
+html[data-deepai-theme="monochrome"] .chat-markdown h2,
+html[data-deepai-theme="monochrome"] .chat-markdown h3,
+html[data-deepai-theme="monochrome"] .chat-markdown strong {
+  color: #ffffff !important;
+}
+
+html[data-deepai-theme="monochrome"] .chat-markdown a {
+  color: #e4e4e7 !important;
+  text-decoration: underline !important;
+}
+
+html[data-deepai-theme="monochrome"] pre,
+html[data-deepai-theme="monochrome"] code {
+  background-color: #0c0c0e !important;
+  border: 1px solid #27272a !important;
+  color: #f4f4f5 !important;
+}
+
+html[data-deepai-theme="monochrome"] div[data-slot="composer"],
+html[data-deepai-theme="monochrome"] textarea,
+html[data-deepai-theme="monochrome"] input {
+  background-color: #0e0e10 !important;
+  border-color: #3f3f46 !important;
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+html[data-deepai-theme="monochrome"] blockquote.deepai-persian {
+  border-right-color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-deepai-theme="monochrome"] ::selection {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* ==========================================================================
+   THEME 2: IBM 1990 TERMINAL (P39 Phosphor Green + IBM CGA/EGA Accents)
    ========================================================================== */
 
 html[data-deepai-theme="ibm-1990"] {
@@ -240,12 +264,9 @@ html[data-deepai-theme="ibm-1990"] {
   --deepai-theme-surface: #061208;
   --deepai-theme-surface-alt: #0a1f0e;
   --deepai-theme-fg: #33ff66;
-  --deepai-theme-muted: #1aa33d;
-  --deepai-theme-accent: #55ffff;      /* IBM CGA Cyan */
-  --deepai-theme-ibm-blue: #0055cc;    /* IBM Blue */
-  --deepai-theme-ibm-amber: #ffb000;   /* IBM Amber */
+  --deepai-theme-muted: #24b84a;
+  --deepai-theme-accent: #55ffff;
   --deepai-theme-border: #17662a;
-  --deepai-theme-glow: 0 0 6px rgba(51, 255, 102, 0.38);
 }
 
 html[data-deepai-theme="ibm-1990"] body,
@@ -253,48 +274,23 @@ html[data-deepai-theme="ibm-1990"] #root,
 html[data-deepai-theme="ibm-1990"] main {
   background-color: #030804 !important;
   color: #33ff66 !important;
-  text-shadow: 0 0 5px rgba(51, 255, 102, 0.28);
 }
 
 /* Sharp 1990 Terminal Geometry: zero rounded corners */
 html[data-deepai-theme="ibm-1990"] main *,
 html[data-deepai-theme="ibm-1990"] aside *,
-html[data-deepai-theme="ibm-1990"] header *,
 html[data-deepai-theme="ibm-1990"] [data-slot="composer"] * {
   border-radius: 0px !important;
 }
 
-/* Keep widget dot circular */
 html[data-deepai-theme="ibm-1990"] #deepai-rtl-toggle-widget .indicator-dot {
   border-radius: 50% !important;
-}
-
-/* IBM 1990 Header Banner Strip */
-html[data-deepai-theme="ibm-1990"] #deepai-ibm-terminal-banner {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  background: #003b8e;
-  color: #ffffff;
-  border-bottom: 2px solid #55ffff;
-  padding: 2px 12px;
-  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-shadow: none;
-  direction: ltr;
-  user-select: none;
-}
-
-#deepai-ibm-terminal-banner {
-  display: none;
 }
 
 html[data-deepai-theme="ibm-1990"] .chat-markdown a,
 html[data-deepai-theme="ibm-1990"] a {
   color: #55ffff !important;
   text-decoration: underline !important;
-  text-shadow: 0 0 6px rgba(85, 255, 255, 0.4);
 }
 
 html[data-deepai-theme="ibm-1990"] .chat-markdown h1,
@@ -302,13 +298,12 @@ html[data-deepai-theme="ibm-1990"] .chat-markdown h2,
 html[data-deepai-theme="ibm-1990"] .chat-markdown h3,
 html[data-deepai-theme="ibm-1990"] h1[aria-label*="What should we"] {
   color: #55ffff !important;
-  text-shadow: 0 0 8px rgba(85, 255, 255, 0.45);
+  text-shadow: 0 0 8px rgba(85, 255, 255, 0.35);
 }
 
 html[data-deepai-theme="ibm-1990"] .chat-markdown strong,
 html[data-deepai-theme="ibm-1990"] .chat-markdown b {
   color: #ffb000 !important;
-  text-shadow: 0 0 5px rgba(255, 176, 0, 0.35);
 }
 
 html[data-deepai-theme="ibm-1990"] pre,
@@ -338,7 +333,7 @@ html[data-deepai-theme="ibm-1990"] blockquote.deepai-persian {
 }
 
 /* ==========================================================================
-   THEME 2: IBM 3179 AMBER CRT (1990s Amber Phosphor)
+   THEME 3: IBM 3179 AMBER CRT (1990s Amber Phosphor)
    ========================================================================== */
 
 html[data-deepai-theme="ibm-amber"] {
@@ -347,7 +342,7 @@ html[data-deepai-theme="ibm-amber"] {
   --deepai-theme-surface: #140c03;
   --deepai-theme-surface-alt: #211405;
   --deepai-theme-fg: #ffb000;
-  --deepai-theme-muted: #b37400;
+  --deepai-theme-muted: #cc8800;
   --deepai-theme-accent: #ffd966;
   --deepai-theme-border: #664200;
 }
@@ -357,7 +352,6 @@ html[data-deepai-theme="ibm-amber"] #root,
 html[data-deepai-theme="ibm-amber"] main {
   background-color: #0b0702 !important;
   color: #ffb000 !important;
-  text-shadow: 0 0 5px rgba(255, 176, 0, 0.3);
 }
 
 html[data-deepai-theme="ibm-amber"] main *,
@@ -387,7 +381,7 @@ html[data-deepai-theme="ibm-amber"] ::selection {
 }
 
 /* ==========================================================================
-   THEME 3: IBM DOS / NORTON BLUE (1990s Classic Blue Screen)
+   THEME 4: IBM DOS / NORTON BLUE (1990s Classic Blue Screen)
    ========================================================================== */
 
 html[data-deepai-theme="ibm-blue-dos"] {
@@ -396,7 +390,7 @@ html[data-deepai-theme="ibm-blue-dos"] {
   --deepai-theme-surface: #071952;
   --deepai-theme-surface-alt: #0b2475;
   --deepai-theme-fg: #e2f1ff;
-  --deepai-theme-muted: #7aa6e0;
+  --deepai-theme-muted: #8bb4eb;
   --deepai-theme-accent: #55ffff;
   --deepai-theme-border: #3a6bc9;
 }
@@ -434,7 +428,7 @@ html[data-deepai-theme="ibm-blue-dos"] textarea {
 }
 
 /* ==========================================================================
-   THEME 4: CYBERPUNK NEON
+   THEME 5: CYBERPUNK NEON
    ========================================================================== */
 
 html[data-deepai-theme="cyberpunk"] {
@@ -465,7 +459,7 @@ html[data-deepai-theme="cyberpunk"] pre {
 }
 
 /* ==========================================================================
-   THEME 5: NORDIC SLATE (Calm Modern)
+   THEME 6: NORDIC SLATE (Calm Modern)
    ========================================================================== */
 
 html[data-deepai-theme="nord-slate"] {
@@ -474,7 +468,7 @@ html[data-deepai-theme="nord-slate"] {
   --deepai-theme-surface: #2e3440;
   --deepai-theme-surface-alt: #3b4252;
   --deepai-theme-fg: #eceff4;
-  --deepai-theme-muted: #a3be8c;
+  --deepai-theme-muted: #d8dee9;
   --deepai-theme-accent: #88c0d0;
   --deepai-theme-border: #434c5e;
 }
@@ -503,24 +497,24 @@ html[data-deepai-theme="nord-slate"] pre {
   gap: 6px;
   padding: 5px 10px;
   border-radius: 16px;
-  background: rgba(25, 25, 30, 0.85);
+  background: rgba(20, 20, 24, 0.9);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #e2e8f0;
-  font-family: var(--deepai-rtl-font);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f4f5;
+  font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
   font-size: 11px;
   font-weight: 500;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   user-select: none;
   transition: all 0.2s ease;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 #deepai-theme-trigger:hover {
   opacity: 1;
   transform: translateY(-1px);
-  border-color: rgba(99, 102, 241, 0.6);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 #deepai-theme-panel {
@@ -531,16 +525,16 @@ html[data-deepai-theme="nord-slate"] pre {
   max-height: 78vh;
   overflow-y: auto;
   z-index: 999999;
-  background: rgba(15, 20, 30, 0.96);
+  background: rgba(15, 15, 18, 0.96);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
   padding: 14px;
-  color: #f8fafc;
+  color: #fafafa;
   font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
   direction: rtl;
   text-align: right;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   display: none;
 }
 
@@ -552,7 +546,7 @@ html[data-deepai-theme="nord-slate"] pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   padding-bottom: 8px;
   margin-bottom: 10px;
   font-size: 13px;
@@ -562,7 +556,7 @@ html[data-deepai-theme="nord-slate"] pre {
 #deepai-theme-panel .panel-close {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: #a1a1aa;
   cursor: pointer;
   font-size: 16px;
   line-height: 1;
@@ -576,7 +570,7 @@ html[data-deepai-theme="nord-slate"] pre {
 #deepai-theme-panel .section-title {
   font-size: 11px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #a1a1aa;
   margin: 10px 0 6px;
 }
 
@@ -592,9 +586,9 @@ html[data-deepai-theme="nord-slate"] pre {
   gap: 6px;
   padding: 7px 8px;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  background: rgba(30, 41, 59, 0.7);
-  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(32, 32, 38, 0.75);
+  color: #e4e4e7;
   font-family: inherit;
   font-size: 11px;
   cursor: pointer;
@@ -603,13 +597,13 @@ html[data-deepai-theme="nord-slate"] pre {
 }
 
 #deepai-theme-panel .option-btn:hover {
-  border-color: rgba(99, 102, 241, 0.7);
-  background: rgba(51, 65, 85, 0.8);
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(45, 45, 54, 0.9);
 }
 
 #deepai-theme-panel .option-btn.active {
-  border-color: #33ff66;
-  background: rgba(16, 185, 129, 0.18);
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   font-weight: 700;
 }
@@ -635,8 +629,8 @@ html[data-deepai-theme="nord-slate"] pre {
 #deepai-theme-panel .panel-footer {
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 10px;
-  color: #64748b;
+  color: #71717a;
   text-align: center;
 }
