@@ -239,10 +239,30 @@
     }
   });
 
+  function enhanceTerminalLayout() {
+    // Find prompt textarea and tag its rounded container as terminal composer
+    const textareas = document.querySelectorAll('textarea');
+    for (let i = 0; i < textareas.length; i++) {
+      const ta = textareas[i];
+      const box = ta.closest('div[data-slot="composer"]') || ta.closest('form > div') || ta.closest('div[class*="rounded"]');
+      if (box && !box.classList.contains('deepai-terminal-composer')) {
+        box.classList.add('deepai-terminal-composer');
+      }
+      if (box && box.nextElementSibling && !box.nextElementSibling.classList.contains('deepai-terminal-subbar')) {
+        const nextText = box.nextElementSibling.textContent || '';
+        if (nextText.includes('Local') || nextText.includes('checkout') || nextText.includes('main')) {
+          box.nextElementSibling.classList.add('deepai-terminal-subbar');
+        }
+      }
+    }
+  }
+
   function boot() {
     applyAttributes();
     ensureCrtElements();
     createThemeUI();
+    enhanceTerminalLayout();
+    setInterval(enhanceTerminalLayout, 1200);
   }
 
   if (document.readyState === 'loading') {
