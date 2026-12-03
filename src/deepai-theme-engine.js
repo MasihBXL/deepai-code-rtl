@@ -258,18 +258,57 @@
   });
 
   function enhanceTerminalLayout() {
-    // Find prompt textarea and tag its rounded container as terminal composer
-    const textareas = document.querySelectorAll('textarea');
-    for (let i = 0; i < textareas.length; i++) {
-      const ta = textareas[i];
-      const box = ta.closest('div[data-slot="composer"]') || ta.closest('form > div') || ta.closest('div[class*="rounded"]');
-      if (box && !box.classList.contains('deepai-terminal-composer')) {
-        box.classList.add('deepai-terminal-composer');
+    // DeepAI Code uses contenteditable="true" (Lexical/ProseMirror) or textarea inside main
+    const editors = document.querySelectorAll('main [contenteditable="true"], main textarea, [data-slot="composer"] [contenteditable="true"], [data-slot="composer"] textarea');
+    for (let i = 0; i < editors.length; i++) {
+      const ed = editors[i];
+      if (!ed.classList.contains('deepai-terminal-editor')) {
+        ed.classList.add('deepai-terminal-editor');
       }
-      if (box && box.nextElementSibling && !box.nextElementSibling.classList.contains('deepai-terminal-subbar')) {
-        const nextText = box.nextElementSibling.textContent || '';
-        if (nextText.includes('Local') || nextText.includes('checkout') || nextText.includes('main')) {
-          box.nextElementSibling.classList.add('deepai-terminal-subbar');
+
+      // Walk up to find the outer composer card that contains the toolbar/buttons
+      let box = ed.closest('[data-slot="composer"]') || ed.closest('form');
+      if (!box) {
+        let cur = ed.parentElement;
+        for (let depth = 0; depth < 6 && cur && cur.tagName !== 'MAIN'; depth++) {
+          if (cur.querySelector('button') && cur.offsetHeight > 60) {
+            box = cur;
+            break;
+          }
+          cur = cur.parentElement;
+        }
+      }
+
+      if (box) {
+        if (!box.classList.contains('deepai-terminal-composer')) {
+          box.classList.add('deepai-terminal-composer');
+        }
+
+        // Tag the editor's immediate scroll/line wrapper for the >_ prompt gutter
+        const edWrap = ed.parentElement;
+        if (edWrap && edWrap !== box && !edWrap.classList.contains('deepai-terminal-input-wrap')) {
+          edWrap.classList.add('deepai-terminal-input-wrap');
+        }
+
+        // Tag the send/submit button (last button or purple/primary button in composer)
+        const btns = box.querySelectorAll('button');
+        if (btns.length > 0) {
+          const lastBtn = btns[btns.length - 1];
+          if (lastBtn && !lastBtn.classList.contains('deepai-terminal-send-btn')) {
+            lastBtn.classList.add('deepai-terminal-send-btn');
+          }
+        }
+
+        // Tag the connected sub-bar underneath (Local checkout / main)
+        let sub = box.nextElementSibling;
+        if (!sub && box.parentElement) {
+          sub = box.parentElement.nextElementSibling;
+        }
+        if (sub && !sub.classList.contains('deepai-terminal-subbar')) {
+          const txt = sub.textContent || '';
+          if (txt.includes('Local') || txt.includes('checkout') || txt.includes('main') || txt.includes('Worktree')) {
+            sub.classList.add('deepai-terminal-subbar');
+          }
         }
       }
     }

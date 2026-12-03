@@ -652,64 +652,98 @@ html[data-deepai-theme="nord-slate"] pre {
 }
 
 /* ==========================================================================
-   TERMINAL-STYLE PROMPT COMPOSER BOX (باکس تایپ متن ترمینالی)
+   TERMINAL COMMAND CONSOLE (بازطراحی کامل باکس پرامپت به ترمینال واقعی)
    ========================================================================== */
 
 html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer,
 html[data-deepai-theme]:not([data-deepai-theme="default"]) div[data-slot="composer"] {
-  border-radius: 2px !important;
+  border-radius: 0px !important;
   border: 1px solid var(--deepai-theme-border) !important;
-  background-color: var(--deepai-theme-surface) !important;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+  border-top: 2px solid var(--deepai-theme-accent) !important;
+  background-color: var(--deepai-theme-bg) !important;
+  box-shadow: none !important;
   position: relative !important;
+  transition: border-color 0.15s ease;
 }
 
-html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer * {
-  border-radius: 2px !important;
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer:focus-within {
+  border-color: var(--deepai-theme-accent) !important;
 }
 
-/* Terminal prompt header strip inside composer */
+/* Terminal Window Chrome Header Strip */
 html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer::before {
-  content: "TERM://INPUT >_";
+  content: "● DEEPAI://TTY0  —  COMMAND SHELL  [UTF-8 // READY]";
   display: block;
   font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
   font-size: 10px !important;
   letter-spacing: 0.08em !important;
   color: var(--deepai-theme-muted) !important;
+  background-color: var(--deepai-theme-surface) !important;
   border-bottom: 1px dashed var(--deepai-theme-border) !important;
-  padding: 0 0 6px 0 !important;
+  padding: 5px 10px !important;
   margin-bottom: 8px !important;
-  background: transparent !important;
   direction: ltr !important;
   text-align: left !important;
   user-select: none;
 }
 
-html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer textarea {
+/* Terminal Prompt Gutter (>_) beside Editor */
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-input-wrap {
+  position: relative !important;
+  padding-left: 24px !important;
+}
+
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-input-wrap::before {
+  content: ">_";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--deepai-theme-accent) !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-editor,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer textarea,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer [contenteditable="true"] {
   font-family: 'Vazirmatn', 'Cascadia Mono', 'Consolas', monospace !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
+  color: var(--deepai-theme-fg) !important;
+  caret-color: var(--deepai-theme-accent) !important;
 }
 
-/* Terminal statusbar underneath composer (Local checkout / branch) */
+/* Connected Terminal Statusline underneath (Local checkout | main) */
 html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-subbar {
-  border-radius: 0 0 2px 2px !important;
+  border-radius: 0px !important;
   border: 1px solid var(--deepai-theme-border) !important;
   border-top: none !important;
-  background-color: var(--deepai-theme-bg) !important;
+  background-color: var(--deepai-theme-sidebar) !important;
   font-family: 'Cascadia Mono', 'Consolas', 'Vazirmatn', monospace !important;
   font-size: 11px !important;
+  margin-top: 0 !important;
 }
 
-/* Terminal Send/Execute button */
-html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer button[type="submit"],
-html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer button[aria-label*="Send"],
-html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer button[aria-label*="Run"] {
-  border-radius: 2px !important;
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-subbar * {
+  border-radius: 0px !important;
+}
+
+/* Sharp Terminal Execute Button (Replaces purple circle) */
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-send-btn,
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-composer button[type="submit"] {
+  border-radius: 0px !important;
   background-color: var(--deepai-theme-accent) !important;
   color: var(--deepai-theme-bg) !important;
   border: 1px solid var(--deepai-theme-accent) !important;
+}
+
+html[data-deepai-theme]:not([data-deepai-theme="default"]) .deepai-terminal-send-btn svg {
+  color: var(--deepai-theme-bg) !important;
+  stroke: var(--deepai-theme-bg) !important;
 }
 
 /* ==========================================================================
