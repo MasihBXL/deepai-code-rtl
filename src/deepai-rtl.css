@@ -106,8 +106,8 @@ blockquote.deepai-persian {
 }
 
 /* All Code Blocks, Monospace Views, Diffs, and Terminals stay strictly LTR */
+/* Note: Only isolate the outer container (never pre * / table *) to avoid BiDi layout lag on large code/tables */
 pre,
-pre *,
 code.block,
 .code-block,
 [class*="CodeBlock"],
@@ -117,11 +117,11 @@ code.block,
 [class*="diff"],
 [class*="terminal"],
 [class*="monaco-editor"],
-table,
-table * {
+table {
   direction: ltr !important;
   text-align: left !important;
   unicode-bidi: isolate !important;
+  contain: layout style;
 }
 
 /* Prompt Input Textarea */

@@ -277,28 +277,15 @@ html[data-deepai-theme]:not([data-deepai-theme="default"]) [data-message-role="u
   max-width: 85% !important;
 }
 
-/* TUI-style Code Block Header */
+/* Crisp TUI-style Code Blocks & Tables (no position:absolute ::before inside scrollable pre to keep 60fps scroll) */
 html[data-deepai-theme]:not([data-deepai-theme="default"]) pre {
-  position: relative !important;
-  padding-top: 26px !important;
+  border-top: 2px solid var(--deepai-theme-muted) !important;
+  contain: layout paint;
 }
 
-html[data-deepai-theme]:not([data-deepai-theme="default"]) pre::before {
-  content: "STDOUT // CODE";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 3px 10px;
-  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
-  font-size: 9.5px !important;
-  letter-spacing: 0.08em !important;
-  color: var(--deepai-theme-muted) !important;
-  border-bottom: 1px dashed var(--deepai-theme-border) !important;
-  background: rgba(255, 255, 255, 0.02) !important;
-  direction: ltr !important;
-  text-align: left !important;
-  pointer-events: none;
+html[data-deepai-theme]:not([data-deepai-theme="default"]) table {
+  contain: layout paint;
+  border-collapse: collapse;
 }
 
 html[data-deepai-theme]:not([data-deepai-theme="default"]) [class*="ToolCall"],
